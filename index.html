@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[VH] The Iroh - Submarine Tactical Bridge</title>
+  <style>
+    /* High-contrast Phosphor Scan Theme Layout */
+    body {
+      background-color: #010601;
+      color: #33ff66;
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 35px; 
+      overflow-x: hidden;
+      line-height: 1.6;
+      text-shadow: 0 0 5px rgba(51, 255, 102, 0.4);
+      box-sizing: border-box;
+    }
+
+    *, *:before, *:after {
+      box-sizing: inherit;
+    }
+
+    /* Strict Text Boundary & Overflow Safeguards */
+    body, div, p, li, code, pre, h1, h2, h3, h4, span {
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+    }
+
+    code {
+      background: rgba(51, 255, 102, 0.1);
+      padding: 2px 6px;
+      border: 1px solid rgba(51, 255, 102, 0.3);
+      border-radius: 3px;
+      font-family: inherit;
+      color: #aaffaa;
+      display: inline-block;
+      max-width: 100%;
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+
+    /* CRT Monitor Glass Emulation Overlay */
+    body::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
+      z-index: 99999;
+      background-size: 100% 5px;
+      pointer-events: none;
+    }
+
+    .terminal-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      border: 3px solid #33ff66;
+      padding: 35px; 
+      background-color: rgba(2, 10, 2, 0.95);
+      box-shadow: 0 0 35px rgba(51, 255, 102, 0.25);
+    }
+
+    header {
+      border-bottom: 2px dashed #33ff66;
+      padding-bottom: 25px;
+      margin-bottom: 25px;
+      overflow-x: auto;
+    }
+
+    pre.ascii-art {
+      font-size: 11px;
+      line-height: 1.2;
+      color: #00ff33;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .status-ticker {
+      background-color: #031203;
+      padding: 12px 15px;
+      border: 1px solid #33ff66;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* PERSISTENT CAMPAIGN SUMMARY BOX (VISIBLE ON ALL TABS) */
+    .persistent-campaign-box {
+      background-color: rgba(3, 20, 3, 0.9);
+      border: 1px solid #33ff66;
+      padding: 15px;
+      margin-bottom: 30px;
+      box-shadow: inset 0 0 10px rgba(51, 255, 102, 0.15);
+    }
+
+    .campaign-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 1.5px;
+      border-bottom: 1px dashed rgba(51, 255, 102, 0.4);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .campaign-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      opacity: 0.75;
+      letter-spacing: 1px;
+      color: #33ff66;
+    }
+
+    .stat-val {
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* High-spaced Tab Elements */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #33ff66;
+      margin-bottom: 35px;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: 1px solid transparent;
+      color: #33ff66;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 12px 24px;
+      cursor: pointer;
+      opacity: 0.5;
+      letter-spacing: 1px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover, .tab-btn.active {
+      opacity: 1;
+      background-color: rgba(51, 255, 102, 0.12);
+      border: 1px solid #33ff66;
+      border-bottom: 2px solid #010601;
+      margin-bottom: -2px;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 10px 5px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Spaced List Containers */
+    .data-section {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(51, 255, 102, 0.2);
+    }
+
+    .data-section h2 {
+      font-size: 18px;
+      text-transform: uppercase;
+      margin-top: 0;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    ul {
+      list-style-type: "[-] ";
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 18px; 
+    }
+
+    li ul {
+      list-style-type: "[>] ";
+      margin-top: 8px;
+      margin-bottom: 8px;
+      padding-left: 20px;
+    }
+
+    li ul li {
+      margin-bottom: 6px;
+      color: #aaffaa;
+      opacity: 0.95;
+    }
+
+    /* Directory Framework */
+    .crew-directory {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .crew-card {
+      border: 1px solid #33ff66;
+      background-color: rgba(0, 5, 0, 0.7);
+      padding: 22px;
+    }
+
+    .crew-header {
+      border-bottom: 1px solid #33ff66;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .crew-name {
+      color: #fff;
+      text-shadow: 0 0 4px #33ff66;
+      font-size: 16px;
+    }
+
+    /* Clean Badge Layout Grid */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 25px;
+    }
+
+    .badge-box {
+      border: 2px solid #33ff66;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      background: rgba(2, 16, 2, 0.9);
+      box-shadow: inset 0 0 15px rgba(51, 255, 102, 0.15);
+    }
+
+    .badge-icon-box {
+      background-color: #000;
+      border: 1px dashed rgba(51, 255, 102, 0.5);
+      padding: 12px;
+      margin-right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 130px;
+      flex-shrink: 0;
+    }
+
+    .badge-icon {
+      font-size: 10px;
+      line-height: 1.1;
+      color: #00ff33;
+      font-family: monospace;
+      white-space: pre;
+    }
+
+    .badge-details h4 {
+      margin: 0 0 8px 0;
+      color: #fff;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(51, 255, 102, 0.3);
+      padding-bottom: 3px;
+    }
+
+    .badge-details p {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #aaffaa;
+    }
+
+    .badge-details .recipient {
+      color: #ffcc00;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .death-counter-panel {
+      border: 2px solid #ff3333;
+      background-color: rgba(30, 5, 5, 0.4);
+      padding: 25px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .death-number {
+      font-size: 54px;
+      font-weight: bold;
+      color: #ff3333;
+      text-shadow: 0 0 15px rgba(255, 51, 51, 0.7);
+      font-family: monospace;
+    }
+
+    .blink {
+      animation: blinker 1.5s linear infinite;
+    }
+
+    @keyframes blinker {
+      50% { opacity: 0.1; }
+    }
+
+    /* MOBILE OPTIMIZATION RESPONSIVE CSS */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .terminal-container {
+        padding: 15px;
+        border-width: 2px;
+      }
+      header {
+        margin-bottom: 15px;
+        padding-bottom: 12px;
+      }
+      pre.ascii-art {
+        font-size: clamp(5px, 1.8vw, 10px);
+      }
+      .status-ticker {
+        flex-direction: column;
+        text-align: center;
+        gap: 6px;
+        font-size: 12px;
+        padding: 10px;
+        margin-bottom: 18px;
+      }
+      .persistent-campaign-box {
+        padding: 12px;
+        margin-bottom: 20px;
+      }
+      .campaign-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .tab-bar {
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+      .tab-btn {
+        padding: 10px 6px;
+        font-size: 12px;
+        flex: 1 1 calc(50% - 6px);
+        text-align: center;
+      }
+      ul {
+        padding-left: 15px;
+      }
+      li ul {
+        padding-left: 12px;
+      }
+      .crew-directory {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .crew-card {
+        padding: 15px;
+      }
+      .badge-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .badge-box {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+      }
+      .badge-icon-box {
+        margin-right: 0;
+        margin-bottom: 12px;
+        width: 100%;
+      }
+      .badge-details h4 {
+        text-align: center;
+      }
+      .death-counter-panel {
+        padding: 15px;
+      }
+      .death-number {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="terminal-container">
+    <header>
+<pre class="ascii-art">
+ ===========================================================================================
+  88""Yb    db    88""Yb  dP"Yb  888888 88""Yb    db    88   88 8b    d8    db    
+  88__dP   dPYb   88__dP dP   Yb   88   88__dP   dPYb   88   88 88b  d88   dPYb   
+  88""Yb  dP__bY  88"Yb  Yb   dP   88   88"Yb   dP__bY  Y8   8P 88YbdP88  dP__bY  
+  88oodP dP    b  88  Yb  YbodP    88   88  Yb dP    b  `YbodP' 88 YY 88 dP    b  
+ ===========================================================================================
+                      [ NAVIGATION BRIDGE LOGS & HARDWARE AUDIT ]
+</pre>
+    </header>
+
+    <div class="status-ticker">
+      <span>MONITOR STATUS: NOMINAL</span>
+      <span>CAMPAIGN ID: MODULE_02</span>
+      <span class="blink" style="color: #33ff66;">🟢 SECURE LAN SYNC LIVE -- WELCOME BACK CREW</span>
+    </div>
+
+    <!-- PERSISTENT CAMPAIGN SUMMARY (VISIBLE ON ALL PAGES / TABS) -->
+    <div class="persistent-campaign-box">
+      <div class="campaign-title">GLOBAL CAMPAIGN TELEMETRY SUMMARY</div>
+      <div class="campaign-grid">
+        <div class="campaign-stat">
+          <span class="stat-label">FLAGSHIP VESSEL:</span>
+          <span class="stat-val">[VH] The Iroh</span>
+        </div>
+        <div class="campaign-stat">
+          <span class="stat-label">CURRENT LOCATION:</span>
+          <span class="stat-val">Gortyna Flexus (Military)</span>
+        </div>
+        <div class="campaign-stat">
+          <span class="stat-label">PROGRESS LOG:</span>
+          <span class="stat-val">76 Nodes Cleared (End 1)</span>
+        </div>
+        <div class="campaign-stat">
+          <span class="stat-label">DEEP DIVE TIME:</span>
+          <span class="stat-val">70.3 Hours (253k Sec)</span>
+        </div>
+        <div class="campaign-stat">
+          <span class="stat-label">SHIP VAULT:</span>
+          <span class="stat-val">6,272 Marks</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(event, 'sub-tab')">01. VESSEL HULL & MODS</button>
+      <button class="tab-btn" onclick="switchTab(event, 'crew-tab')">02. CREW ARCHIVE (11)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'badges-tab')">03. HONOR REGISTRY (12)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'death-tab')" style="color: #ff5555;">04. BLACK BOX</button>
+    </div>
+
+    <!-- TAB 1: LOGS & MODIFICATIONS -->
+    <div id="sub-tab" class="tab-content active">
+      <div class="data-section">
+        <h2>Vessel Fleet Inventory Assets</h2>
+        <ul>
+          <li><strong>Active Command Flagship:</strong> <code>[VH] The Iroh</code></li>
+          <li><strong>Vaulted Auxiliary Submarines:</strong>
+            <ul>
+              <li><code>R-278 «Dugong» [ENG]</code> - Initial patrol frame</li>
+              <li><code>Orca2</code> - Deep sea scout configuration</li>
+            </ul>
+          </li>
+          <li><strong>Vessel Configuration Profile:</strong> Custom Vanilla Content Parameters Only</li>
+        </ul>
+      </div>
+
+      <div class="data-section">
+        <h2>Installed Drydock Modifications & Component Tiers</h2>
+        <ul>
+          <li><strong>Structural Hull Array Mods:</strong>
+            <ul>
+              <li><code>upgrade.walls.increasewallhealth</code>: Calibrated to Level 6 Max Resilience</li>
+              <li><code>tiermodifiers.increasewallhealth</code>: Secondary tier frame reinforcement multiplier active (+1)</li>
+            </ul>
+          </li>
+          <li><strong>Reactor Core System Mods:</strong>
+            <ul>
+              <li><code>upgrade.reactors.increasereactoroutput</code>: Efficiency upgrade set to Level 2</li>
+              <li><code>upgrade.reactors.decreasefuelconsumption</code>: Fuel dampener safety rods set to Level 2</li>
+            </ul>
+          </li>
+          <li><strong>Weapon Gun-Turret Mount Mods:</strong>
+            <ul>
+              <li><code>upgrade.weapons.turretincreaseoffsetonselected</code>: Target leading precision set to Level 3</li>
+              <li><code>upgrade.weapons.turretdecreasepowerconsumption</code>: Capacitor draw optimizations set to Level 2</li>
+              <li><code>upgrade.weapons.turretincreaserotationlowskill</code>: Auxiliary manual turret tracking set to Level 2</li>
+            </ul>
+          </li>
+          <li><strong>Sub-System Auxiliary Component Upgrades:</strong>
+            <ul>
+              <li><code>upgrade.junctionboxes.increaseovervoltageresistance</code>: Level 2 insulation</li>
+              <li><code>upgrade.engines.increaseenginemaxforce</code>: Level 3 propulsion force</li>
+              <li><code>upgrade.pumps.increasemaxpumpflow</code>: Level 1 ballast extraction</li>
+              <li><code>upgrade.batteries.increasebatteryrechargespeed / capacity</code>: Level 1 storage system</li>
+              <li><code>upgrade.supercapacitors.increasesupercapacitorcapacity / recharge</code>: Level 1 fire control system</li>
+            </ul>
+          </li>
+          <li><strong>On-Board Manufacturing Suite Modifications:</strong>
+            <ul>
+              <li><code>upgrade.fabricators.increasefabricationspeed</code>: Level 1 workshop timing</li>
+              <li><code>upgrade.deconstructors.decreasedeconstructiontime</code>: Level 1 recycling yield</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="data-section">
+        <h2>Environmental Global Campaign Parameters</h2>
+        <ul>
+          <li><strong>World Architecture Hostility:</strong> Set to Medium Scale</li>
+          <li><strong>Campaign Budget Resource Index:</strong> Configured to High Starting Parameters</li>
+          <li><strong>System Overrides:</strong> Cheats Disabled Parameter verified</li>
+          <li><strong>Resource Multipliers:</strong> Vitality (1.0), Oxygen (1.0), Fuel Mechanics (1.0), Rewards (1.0)</li>
+          <li><strong>Vessel Tooling Blueprint:</strong> Clown Crate recipe successfully decoded into terminal systems</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB 2: CREW ROSTER (SORTED HIGHEST -> LOWEST XP) -->
+    <div id="crew-tab" class="tab-content">
+      <div class="crew-directory">
+
+        <!-- Rank 1: Guns -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">Guns</span><span>SECURITY OFFICER</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> themadhatter77</li>
+            <li><strong>Experience Balance:</strong> 47,902 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Weapons Management Operations: 94.5 / 100</li>
+                <li>Mechanical Structure Maintenance: 57.5 / 100</li>
+                <li>Electrical Infrastructure Repair: 35.9 / 100</li>
+                <li>Medical Emergency Adaptability: 35.8 / 100</li>
+                <li>Helm Control Matrix: 15.5 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Abyss Deep-Sea Reinforced Pressure Suit</li>
+                <li>High-Velocity Submachine Gun Frame Layout</li>
+                <li>40mm Launcher Explosive Grenade Nodes</li>
+                <li>Rifle Rounds & Clip Magazines</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Elite-tier firearms deployment. Spends outposts drops hunting ancient security cache blueprints while clearing structures single-handedly.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 2: Dr. Party -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">Dr. Party (Fentanyl)</span><span>MEDICAL DOCTOR</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> MaxxMojo</li>
+            <li><strong>Experience Balance:</strong> 47,559 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Mechanical Structure Maintenance: 69.3 / 100</li>
+                <li>Medical Emergency Adaptability: 66.2 / 100</li>
+                <li>Weapons Management Operations: 54.5 / 100</li>
+                <li>Electrical Infrastructure Repair: 50.1 / 100</li>
+                <li>Helm Control Matrix: 11.1 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Syringe Injection Gun loading kit</li>
+                <li>Custom Toolbelt packed with raw Meth and Steroids</li>
+                <li>Anti-Radiation serum stabilization vials</li>
+                <li>Mindsense drug vials</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Running a highly complex, unapproved narcotic production line out of localized medical lockers. Avoid checking his belt slots.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 3: Cpt. Tetanus Bob -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">Cpt. Tetanus Bob</span><span>CAPTAIN</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> ElDylanos</li>
+            <li><strong>Experience Balance:</strong> 41,502 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Weapons Management Operations: 58.4 / 100</li>
+                <li>Helm Control Matrix: 50.8 / 100</li>
+                <li>Electrical Infrastructure Repair: 49.0 / 100</li>
+                <li>Mechanical Structure Maintenance: 48.3 / 100</li>
+                <li>Medical Emergency Adaptability: 13.7 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Authentic Captain's Pipe (Tobacco Loaded)</li>
+                <li>Official Coalition Commendation Medal document</li>
+                <li>Loaded Service Revolver assembly</li>
+                <li>Official Command Hat and Uniform suite</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Navigates tight abyssal routes while maintaining structural decorum and smoking volatile, unvetted outpost tobacco leaves.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 4: Bayer Q -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">Bayer Q</span><span>SHIP MECHANIC</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> Bayer Q</li>
+            <li><strong>Experience Balance:</strong> 41,388 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Mechanical Structure Maintenance: 88.3 / 100</li>
+                <li>Electrical Infrastructure Repair: 69.8 / 100</li>
+                <li>Weapons Management Operations: 33.4 / 100</li>
+                <li>Medical Emergency Adaptability: 21.3 / 100</li>
+                <li>Helm Control Matrix: 18.6 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Quality Tier-3 block of high-hazard IC4 explosive</li>
+                <li>Custom industrial Machine Pistol frame</li>
+                <li>Explosive tipped Harpoon Spear points</li>
+                <li>PUCs Environment armor layout package</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Walks around corridors with highly volatile explosive blocks loose in his coat pockets. Do not cause sudden localized impacts.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 5: Sayyad -->
+        <div class="crew-card" style="border-color: #ffcc00;">
+          <div class="crew-header"><span class="crew-name" style="color: #ffcc00;">Sayyad</span><span>CHIEF ENGINEER</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> Sayyad</li>
+            <li><strong>Experience Balance:</strong> 40,513 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Electrical Engineering: 100.0 [MAX CALIBRATION COMPLETE]</li>
+                <li>Mechanical Engineering: 100.0 [MAX CALIBRATION COMPLETE]</li>
+                <li>Weapons Management Operations: 43.0 / 100</li>
+                <li>Medical Emergency Adaptability: 31.0 / 100</li>
+                <li>Helm Control Matrix: 12.0 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Heavy wrench and electrical testing tools</li>
+                <li>Assigned sub security ID card array</li>
+                <li>Junction Box insulation component replacements</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Logged 634 system panel overhauls on historical record. Can re-wire a short-circuit configuration faster than total ballast failure takes to trigger.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 6: Robert Van Winkle -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">Robert Van Winkle</span><span>ENGINEER</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> Robert Van Winkle</li>
+            <li><strong>Experience Balance:</strong> 34,981 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Electrical Infrastructure Repair: 79.4 / 100</li>
+                <li>Mechanical Structure Maintenance: 76.9 / 100</li>
+                <li>Weapons Management Operations: 61.5 / 100</li>
+                <li>Medical Emergency Adaptability: 20.3 / 100</li>
+                <li>Helm Control Matrix: 11.9 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Sealed Alien Artifact Transport Case frame</li>
+                <li>Equipped Stolen Outpost Clown Mask unit</li>
+                <li>Handheld Core Reactor PDA device controller</li>
+                <li>Combat Diving Suit layout kit</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Walking around common rooms with an active, unsuppressed screaming alien artifact frame while maintaining zero facial clarity behind a circus mask.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 7: Bill Kramer -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">Bill Kramer Crazy Money Man</span><span>ENGINEER</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> McGarnagle</li>
+            <li><strong>Experience Balance:</strong> 21,939 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Electrical Infrastructure Repair: 87.4 / 100</li>
+                <li>Mechanical Structure Maintenance: 72.9 / 100</li>
+                <li>Weapons Management Operations: 54.8 / 100</li>
+                <li>Medical Emergency Adaptability: 29.1 / 100</li>
+                <li>Helm Control Matrix: 10.7 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>PUCs Environment Protection Armor Frame</li>
+                <li>Logistics Seed Bag loaded with Saltvine & Orange variations</li>
+                <li>Tactical Submachine Gun with magazine layout</li>
+                <li>Underwater transit propulsion scooter component</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Logged 354 distinct panel overhauls on current track. Cares more about agricultural containment seeds than sub primary reactor temperature parameters.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 8: mindfreak66 -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">mindfreak66</span><span>SECURITY OFFICER</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> mindfreak66</li>
+            <li><strong>Experience Balance:</strong> 14,846 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Weapons Management Operations: 83.0 / 100</li>
+                <li>Medical Emergency Adaptability: 32.0 / 100</li>
+                <li>Mechanical Structure Maintenance: 30.6 / 100</li>
+                <li>Electrical Infrastructure Repair: 27.1 / 100</li>
+                <li>Helm Control Matrix: 8.6 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>High Voltage Insulated Stun Baton assembly</li>
+                <li>Steel Security Handcuff locking rigs</li>
+                <li>Precision Diving Knife module frame</li>
+                <li>Pulse Laser trilaser ammunition block case</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Detains and handcuffs under-performing assistants down in sub engine corners far more frequently than arresting hostile sector invaders.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 9: grendel04 -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">grendel04</span><span>VESSEL ASSISTANT</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> grendel04</li>
+            <li><strong>Experience Balance:</strong> 5,846 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Weapons Management Operations: 37.5 / 100</li>
+                <li>Mechanical Structure Maintenance: 36.9 / 100</li>
+                <li>Electrical Infrastructure Repair: 30.6 / 100</li>
+                <li>Medical Emergency Adaptability: 21.0 / 100</li>
+                <li>Helm Control Matrix: 20.5 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Abyss Heavy Pressure Deep-Diving armor</li>
+                <li>Reinforced Cargo Backpack setup array</li>
+                <li>Raw hot Incendium and Fulgurium ore cluster blocks</li>
+                <li>Plasma Cutter industrial kit layout</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Core sensor flags extensive blunt trauma and systemic burns across multiple bone structures. Completely ignores pain metrics to pack more rocks.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 10: FlyByKnight8 -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">FlyByKnight8</span><span>MEDICAL DOCTOR</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> FlyByKnight8</li>
+            <li><strong>Experience Balance:</strong> 2,372 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Medical Emergency Adaptability: 55.2 / 100</li>
+                <li>Mechanical Structure Maintenance: 33.5 / 100</li>
+                <li>Weapons Management Operations: 23.6 / 100</li>
+                <li>Electrical Infrastructure Repair: 23.3 / 100</li>
+                <li>Helm Control Matrix: 8.1 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Standard field emergency wrap bandages</li>
+                <li>Basic saline diagnostic flush containers</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Holds a valid medical tracking signature, but treats internal alien parasite infections by giving you a dynamic high-five and telling you to tough it out.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 11: Saint Turd Furguson -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">Saint Turd Furguson</span><span>VESSEL ASSISTANT</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> STEAM_1:0:515338886</li>
+            <li><strong>Experience Balance:</strong> 503 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Medical Emergency Adaptability: 27.5 / 100</li>
+                <li>Electrical Infrastructure Repair: 26.9 / 100</li>
+                <li>Mechanical Structure Maintenance: 25.9 / 100</li>
+                <li>Weapons Management Operations: 21.0 / 100</li>
+                <li>Helm Control Matrix: 17.9 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>6-Shot Steel Lead Revolver frame component</li>
+                <li>Stolen military checkpoint rubber Clown Mask asset</li>
+                <li>Handheld structural tracking status pda map monitor</li>
+              </ul>
+            </li>
+            <li><strong>Tactical Command Note:</strong> Profile status listed as 'Rude'. Frequently loops combat quick-draw scripts right in front of critical ship components while manually honking.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: THE HIGH-DEFINITION BADGES MATRIX -->
+    <div id="badges-tab" class="tab-content">
+      <div class="badge-grid">
+        
+        <!-- Badge 1: Sayyad Max Stats -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+  .========.
+  | [⚡] |
+  |== 100 ==|
+  | [⚙️] |
+  '========'
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>The Omnissiah Core Citation</h4>
+            <p>Achieved absolute engineering grid command with synchronized 100/100 competence parameters across both critical repair metrics.</p>
+            <div class="recipient">Core Recipient: Sayyad</div>
+          </div>
+        </div>
+
+        <!-- Badge 2: Bill Kramer Counter -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+  _  __  _
+ [ ]|⚡|[ ]
+  '-|354|-'
+  _\|__|/_
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Junction Junkie Ribbon</h4>
+            <p>Maintained functional bridge power channels by manually overwriting 354 live electrical panel shorts under heavy flooding sequence pressure.</p>
+            <div class="recipient">Core Recipient: Bill Kramer Crazy Money Man</div>
+          </div>
+        </div>
+
+        <!-- Badge 3: Ending 1 -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+   /\  /\
+  /  \/  \
+ (  [01]  )
+  \      /
+   '----'
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Vanguard of Europa Pin</h4>
+            <p>Pierced the abyssal depth threshold, neutralized gate guardians, and logged definitive Campaign Completion Ending Route #1.</p>
+            <div class="recipient">Core Recipient: Full Sub Complement</div>
+          </div>
+        </div>
+
+        <!-- Badge 4: Clown Masks -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+  .------.
+ /  o  o  \
+|    __    |
+ \  \__/  /
+  '------'
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Honkmother's Covert Order</h4>
+            <p>Conducted high-tier military checkpoint profiling ops while aggressively refusing to unequip stolen rubber clown mask units.</p>
+            <div class="recipient">Core Recipients: Robert Van Winkle & Saint Turd Furguson</div>
+          </div>
+        </div>
+
+        <!-- Badge 5: Drug Stash -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+   ______
+  [||||||]
+   |    |
+   |💊  |
+   '----'
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>The Walter White Endorsement</h4>
+            <p>Flagged by ship inventory protocols for condensing a severe medical hazard vault of Meth, Steroids, and Hyperzine into one belt slot.</p>
+            <div class="recipient">Core Recipient: Dr. Party (Fentanyl)</div>
+          </div>
+        </div>
+
+        <!-- Badge 6: C4 Blocks -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+  .======.
+  | [!]  |
+  | C-4  |
+  | (Q3) |
+  '======'
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Demolitions Inspector Badge</h4>
+            <p>Certified handler of unstable ordinance blocks, logs confirm transit of high-grade Quality Tier-3 configuration IC4 explosives.</p>
+            <div class="recipient">Core Recipient: Bayer Q</div>
+          </div>
+        </div>
+
+        <!-- Badge 7: Alien Artifact -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+   / \/ \
+  | :::: |
+  | :::: |
+   \ /\ /
+    '--'
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Hazmat Hazard Citation</h4>
+            <p>Hauled an active, screaming structural alien ruins artifact inside localized hull zones with zero active battery cell suppression lines.</p>
+            <div class="recipient">Core Recipient: Robert Van Winkle</div>
+          </div>
+        </div>
+
+        <!-- Badge 8: Commendation Medal -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+   _/\_
+  \ /  /
+  /_/\_\
+   _||_
+  [MEDAL]
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Coalition Commendation Cross</h4>
+            <p>Highly decorated bridge operative, carrying validated system documentation verifying outstanding military service metrics.</p>
+            <div class="recipient">Core Recipient: Cpt. Tetanus Bob</div>
+          </div>
+        </div>
+
+        <!-- Badge 9: 3 Ruins Completed -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+  |##||##|
+  |##||##|
+  |__||__|
+  [ RUIN ]
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Ruins Archaeology Badge</h4>
+            <p>Survived 3 separate deployment insertions into highly classification-restricted alien monolithic structure zones.</p>
+            <div class="recipient">Core Recipient: Full Sub Complement</div>
+          </div>
+        </div>
+
+        <!-- Badge 10: Ores Hoarded -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+  .bYWWdWb.
+ (##CORE##)
+  'YbbbdP'
+  [45KGs]
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Heavy Metal Kleptomaniac</h4>
+            <p>Stuffed an entire tactical deployment storage pack with massive load parameters of unrefined Fulgurium and hazardous Incendium volcanic ores.</p>
+            <div class="recipient">Core Recipient: grendel04</div>
+          </div>
+        </div>
+
+        <!-- Badge 11: Seed Bag -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+    _/\_
+   (_||_)
+     ||
+    //\\
+  [AGRO]
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>Deep-Sea Botanist Cross</h4>
+            <p>Successfully achieved continuous sub-aquatic plant containment cycles for Saltvine, Creeping Orange, and lethal Raptorbane variations.</p>
+            <div class="recipient">Core Recipient: Bill Kramer Crazy Money Man</div>
+          </div>
+        </div>
+
+        <!-- Badge 12 -->
+        <div class="badge-box">
+          <div class="badge-icon-box">
+<pre class="badge-icon">
+  [HULL_6]
+  ========
+  ########
+  ========
+  [TIER1+]
+</pre>
+          </div>
+          <div class="badge-details">
+            <h4>The Concrete Submarine Commendation</h4>
+            <p>Completely reinforced flagship structural integrity lines, authorizing max upgrade values to Level 6 wall health thresholds.</p>
+            <div class="recipient">Core Recipient: The Fleet Financiers</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 4: BLACK BOX (SURVIVAL TIMELINE & TIME SINCE DEATH ONLY) -->
+    <div id="death-tab" class="tab-content">
+      <div class="death-counter-panel">
+        <div class="death-number">49</div>
+        <div style="text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; font-weight: bold;">
+          Total Registered Campaign Casualties Logged in Sub System Archives
+        </div>
+      </div>
+
+      <div class="data-section">
+        <h2>Crew Survival Matrix & Time Since Last Death</h2>
+        <ul>
+          <li><strong>Veteran Survivor (6 Missions Survived Clean):</strong>
+            <ul>
+              <li><code>Bayer Q</code> — 6 consecutive mission drops without a fatal incident. Holds the highest active survival streak on the ship.</li>
+            </ul>
+          </li>
+          <li><strong>Battle-Tested Crew (2 Missions Survived):</strong>
+            <ul>
+              <li><code>Dr. Party (Fentanyl)</code> — 2 missions completed since last clone cycle.</li>
+              <li><code>Robert Van Winkle</code> — 2 missions completed since last clone cycle.</li>
+            </ul>
+          </li>
+          <li><strong>Recent Combat Casualties (1 Mission Survived):</strong>
+            <ul>
+              <li><code>Cpt. Tetanus Bob</code> — 1 mission completed since last death and respawn.</li>
+              <li><code>Guns</code> — 1 mission completed since last death and respawn.</li>
+              <li><code>grendel04</code> — 1 mission completed since last death and respawn.</li>
+              <li><code>Saint Turd Furguson</code> — 1 mission completed since last death and respawn.</li>
+            </ul>
+          </li>
+          <li><strong>Fresh Out of the Cloning Vat (0 Missions Survived):</strong>
+            <ul>
+              <li><code>Sayyad</code> — 0 missions completed. Fresh clone printed at current station anchor.</li>
+              <li><code>Bill Kramer Crazy Money Man</code> — 0 missions completed. Fresh clone printed at current station anchor.</li>
+              <li><code>FlyByKnight8</code> — 0 missions completed. Fresh clone printed at current station anchor.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(evt, tabId) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tab-content");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+      }
+      tablinks = document.getElementsByClassName("tab-btn");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("active");
+      }
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+  </script>
+</body>
+</html>
