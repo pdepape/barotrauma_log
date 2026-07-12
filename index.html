@@ -457,12 +457,20 @@
           <span class="stat-label">SHIP VAULT:</span>
           <span class="stat-val">6,272 Marks</span>
         </div>
+        <div class="campaign-stat">
+          <span class="stat-label">CAMPAIGN SEED:</span>
+          <span class="stat-val">Z8CCGzqP</span>
+        </div>
+        <div class="campaign-stat">
+          <span class="stat-label">SAVE BUILD:</span>
+          <span class="stat-val">Barotrauma 1.13.4.0 · Multiplayer</span>
+        </div>
       </div>
     </div>
 
     <div class="tab-bar">
       <button class="tab-btn active" onclick="switchTab(event, 'sub-tab')">01. VESSEL HULL & MODS</button>
-      <button class="tab-btn" onclick="switchTab(event, 'crew-tab')">02. CREW ARCHIVE (11)</button>
+      <button class="tab-btn" onclick="switchTab(event, 'crew-tab')">02. CREW ARCHIVE (12)</button>
       <button class="tab-btn" onclick="switchTab(event, 'badges-tab')">03. HONOR REGISTRY (12)</button>
       <button class="tab-btn" onclick="switchTab(event, 'death-tab')" style="color: #ff5555;">04. BLACK BOX</button>
     </div>
@@ -531,6 +539,18 @@
           <li><strong>System Overrides:</strong> Cheats Disabled Parameter verified</li>
           <li><strong>Resource Multipliers:</strong> Vitality (1.0), Oxygen (1.0), Fuel Mechanics (1.0), Rewards (1.0)</li>
           <li><strong>Vessel Tooling Blueprint:</strong> Clown Crate recipe successfully decoded into terminal systems</li>
+        </ul>
+      </div>
+
+      <div class="data-section">
+        <h2>Faction Standing & Campaign Milestones</h2>
+        <ul>
+          <li><strong>Europa Coalition:</strong> <code>+15</code> — the only positive faction relationship in the current save.</li>
+          <li><strong>Jovian Separatists:</strong> <code>-10</code></li>
+          <li><strong>Church of the Husk:</strong> <code>-5</code></li>
+          <li><strong>Children of the Honkmother:</strong> <code>-5</code></li>
+          <li><strong>Recorded Progress:</strong> 3 ruin missions completed, alien writings deciphered, and one campaign ending reached.</li>
+          <li><strong>Active Navigation State:</strong> End-zone campaign location recorded as the Eye of Europa; vessel currently docked at Gortyna Flexus Military.</li>
         </ul>
       </div>
     </div>
@@ -754,7 +774,34 @@
           </ul>
         </div>
 
-        <!-- Rank 9: grendel04 -->
+        <!-- Rank 9: Animal -->
+        <div class="crew-card">
+          <div class="crew-header"><span class="crew-name">Animal</span><span>SECURITY OFFICER</span></div>
+          <ul>
+            <li><strong>Network Handle:</strong> Animal</li>
+            <li><strong>Experience Balance:</strong> 14,174 XP</li>
+            <li><strong>Vessel System Skill Alignment:</strong>
+              <ul>
+                <li>Weapons Management Operations: 54.0 / 100</li>
+                <li>Electrical Infrastructure Repair: 47.8 / 100</li>
+                <li>Mechanical Structure Maintenance: 47.3 / 100</li>
+                <li>Medical Emergency Adaptability: 29.3 / 100</li>
+                <li>Helm Control Matrix: 7.9 / 100</li>
+              </ul>
+            </li>
+            <li><strong>Inventory Registry:</strong>
+              <ul>
+                <li>Abyss deep-diving suit and security uniform</li>
+                <li>Welding tool, plasma cutter, wrench, screwdriver and crowbar</li>
+                <li>Fire extinguisher and field toolbelt</li>
+              </ul>
+            </li>
+            <li><strong>Survival Record:</strong> 3 missions completed since the last death — second only to Bayer Q among the active roster.</li>
+            <li><strong>Tactical Command Note:</strong> A security specialist carrying a complete breach-response toolkit; equally prepared to repel boarders or cut the crew out of a flooded compartment.</li>
+          </ul>
+        </div>
+
+        <!-- Rank 10: grendel04 -->
         <div class="crew-card">
           <div class="crew-header"><span class="crew-name">grendel04</span><span>VESSEL ASSISTANT</span></div>
           <ul>
@@ -781,7 +828,7 @@
           </ul>
         </div>
 
-        <!-- Rank 10: FlyByKnight8 -->
+        <!-- Rank 11: FlyByKnight8 -->
         <div class="crew-card">
           <div class="crew-header"><span class="crew-name">FlyByKnight8</span><span>MEDICAL DOCTOR</span></div>
           <ul>
@@ -806,7 +853,7 @@
           </ul>
         </div>
 
-        <!-- Rank 11: Saint Turd Furguson -->
+        <!-- Rank 12: Saint Turd Furguson -->
         <div class="crew-card">
           <div class="crew-header"><span class="crew-name">Saint Turd Furguson</span><span>VESSEL ASSISTANT</span></div>
           <ul>
@@ -1058,9 +1105,9 @@
     <!-- TAB 4: BLACK BOX (SURVIVAL TIMELINE & TIME SINCE DEATH ONLY) -->
     <div id="death-tab" class="tab-content">
       <div class="death-counter-panel">
-        <div class="death-number">49</div>
+        <div class="death-number">6 <span style="font-size: 0.35em; letter-spacing: 3px; vertical-align: middle;">MISSIONS</span></div>
         <div style="text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; font-weight: bold;">
-          Total Registered Campaign Casualties Logged in Sub System Archives
+          Longest Active Survival Streak — Bayer Q
         </div>
       </div>
 
@@ -1078,6 +1125,11 @@
               <li><code>Robert Van Winkle</code> — 2 missions completed since last clone cycle.</li>
             </ul>
           </li>
+          <li><strong>Senior Survivor (3 Missions Survived):</strong>
+            <ul>
+              <li><code>Animal</code> — 3 missions completed since last clone cycle.</li>
+            </ul>
+          </li>
           <li><strong>Recent Combat Casualties (1 Mission Survived):</strong>
             <ul>
               <li><code>Cpt. Tetanus Bob</code> — 1 mission completed since last death and respawn.</li>
@@ -1093,6 +1145,7 @@
               <li><code>FlyByKnight8</code> — 0 missions completed. Fresh clone printed at current station anchor.</li>
             </ul>
           </li>
+          <li><strong>Roster Status:</strong> All 12 saved crew profiles are currently active. This panel tracks missions completed since each character's last respawn, not permanent deaths.</li>
         </ul>
       </div>
 
