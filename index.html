@@ -372,18 +372,49 @@
         flex: 1 1 calc(50% - 6px);
         text-align: center;
       }
+      .tab-content {
+        padding: 6px 0;
+      }
+      .data-section {
+        margin-bottom: 28px;
+        padding-bottom: 12px;
+      }
+      .data-section h2 {
+        font-size: 16px;
+        line-height: 1.35;
+        margin-bottom: 14px;
+        letter-spacing: 1px;
+      }
       ul {
-        padding-left: 15px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        padding-left: 1.25rem;
+        list-style-type: "- ";
+      }
+      li {
+        margin-bottom: 11px;
       }
       li ul {
-        padding-left: 12px;
+        margin-top: 6px;
+        margin-bottom: 4px;
+        padding-left: 1rem;
+        list-style-type: "> ";
+      }
+      li ul li {
+        margin-bottom: 5px;
       }
       .crew-directory {
         grid-template-columns: 1fr;
         gap: 18px;
       }
       .crew-card {
-        padding: 15px;
+        padding: 14px 12px;
+      }
+      .crew-card > ul {
+        margin-bottom: 0;
+      }
+      .crew-header {
+        margin-bottom: 10px;
       }
       .badge-grid {
         grid-template-columns: 1fr;
@@ -408,6 +439,33 @@
       }
       .death-number {
         font-size: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 5px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .terminal-container {
+        padding: 10px 8px;
+      }
+      .campaign-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .crew-card {
+        padding: 12px 9px;
+      }
+      ul {
+        padding-left: 1rem;
+      }
+      li ul {
+        padding-left: 0.85rem;
+      }
+      code {
+        padding: 1px 4px;
       }
     }
   </style>
